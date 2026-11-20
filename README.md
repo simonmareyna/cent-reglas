@@ -25,7 +25,7 @@ que ser el mismo**. Con la regla en un solo lugar, no pueden separarse.
 | `@cent/reglas/rotacion` | Rotación mensual y anualizada. Qué mes es medible y cuál no (onboarding, ajuste de padrón, mes aproximado). |
 | `@cent/reglas/quejas-sla` | Plazos del canal de denuncias (3/7/15 días) y qué status cuenta como cerrado. |
 | `@cent/reglas/lista-movimientos` | Altas y bajas comparando la plantilla contra el snapshot del mes anterior. |
-| `@cent/reglas/modulos-portal` | El catálogo ÚNICO de módulos del portal (llave, label, sujetos RH/colaborador, solo-CENT, sobrevive sin portal) y `moduloPortalEncendido`. El portal arma Ajustes desde aquí; Vicenta arma Salud CiENTeMAS desde aquí. |
+| `@cent/reglas/modulos-portal` | El catálogo ÚNICO de módulos del portal (llave, label, sujetos RH/colaborador, solo-CENT, alta explícita —nace apagado y RH lo prende—, sobrevive sin portal) y `moduloPortalEncendido`. El portal arma Ajustes desde aquí; Vicenta arma Salud CiENTeMAS desde aquí. |
 | `@cent/reglas/beneficios` | Categorías de la red CiENTe+ y el catálogo mínimo de beneficios (clave, nombre, emoji, categoría, slugPadre). `categoriaDeBeneficio` clasifica un clic. |
 
 ### Agregar un módulo o un beneficio

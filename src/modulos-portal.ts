@@ -47,6 +47,14 @@ export interface ModuloPortalCatalogo {
    * del 2026-09-23 al 30); se conserva el campo para no reinventarlo si vuelve a hacer falta.
    */
   soloCent?: boolean
+  /**
+   * Nace APAGADO: se enciende solo con `true` explícito, pero —a diferencia de `soloCent`— RH
+   * sí lo puede encender desde Ajustes. Para módulos que no le sirven a todas las empresas y
+   * que cada una decide si quiere (Carlos, 2026-11-20, con «Mi grupo»: «si un grupo no lo
+   * quiere, no lo prenda»). NO entra al universo del despliegue: que una empresa no lo prenda
+   * no es falta de despliegue, es que no le aplica.
+   */
+  altaExplicita?: boolean
 }
 
 /** En el orden en que el portal los enseña en Ajustes → Módulos. */
@@ -79,25 +87,33 @@ export const MODULOS_PORTAL_CATALOGO = [
   // lo apaga desde Ajustes o /canal. Ya no es solo-CENT y entra al universo del despliegue.
   // RH también lo usa: le contesta al colaborador en su canal «Recursos Humanos».
   { key: 'canal',           label: 'Canal interno',      conLlave: true, sujetos: ['rh', 'colab'] },
+  // Mi grupo (2026-11-20): para el RH que administra varias empresas del mismo grupo, sus
+  // alertas y la comparación lado a lado. Nace apagado (`altaExplicita`); al prenderlo una
+  // empresa se prende para todo su grupo (lo hace el portal al guardar). CENT lo ve siempre.
+  { key: 'grupo',           label: 'Mi grupo',           conLlave: true, sujetos: ['rh'], altaExplicita: true },
 ] as const satisfies readonly ModuloPortalCatalogo[]
 
 export type ModuloPortalKey = (typeof MODULOS_PORTAL_CATALOGO)[number]['key']
 
-/** Los que el cliente puede encender: el denominador del despliegue. */
+/** Los que cuentan para el despliegue: ni los solo-CENT ni los de alta explícita (opcionales). */
 export const MODULOS_DEL_CLIENTE_CATALOGO: readonly ModuloPortalCatalogo[] =
-  (MODULOS_PORTAL_CATALOGO as readonly ModuloPortalCatalogo[]).filter(m => !m.soloCent)
+  (MODULOS_PORTAL_CATALOGO as readonly ModuloPortalCatalogo[]).filter(m => !m.soloCent && !m.altaExplicita)
 
 /** Llaves que solo se encienden con `true` explícito. */
 export const MODULOS_SOLO_CENT: readonly string[] =
   (MODULOS_PORTAL_CATALOGO as readonly ModuloPortalCatalogo[]).filter(m => m.soloCent).map(m => m.key)
+
+/** Llaves que nacen apagadas pero RH puede encender (opcionales). */
+export const MODULOS_ALTA_EXPLICITA: readonly string[] =
+  (MODULOS_PORTAL_CATALOGO as readonly ModuloPortalCatalogo[]).filter(m => m.altaExplicita).map(m => m.key)
 
 /** Llaves que sobreviven al portal apagado. */
 export const MODULOS_SIN_PORTAL: readonly string[] =
   (MODULOS_PORTAL_CATALOGO as readonly ModuloPortalCatalogo[]).filter(m => m.sinPortal).map(m => m.key)
 
 /**
- * ¿Está encendido este módulo para esta empresa? Ausente = encendido, salvo los solo-CENT
- * (requieren `true`), y el maestro `portal === false` apaga todo menos lo que sobrevive.
+ * ¿Está encendido este módulo para esta empresa? Ausente = encendido, salvo los solo-CENT y
+ * los de alta explícita (requieren `true`), y el maestro `portal === false` apaga todo menos lo que sobrevive.
  * Acepta una llave que no esté en el catálogo: se trata como módulo normal.
  */
 export function moduloPortalEncendido(
@@ -106,7 +122,7 @@ export function moduloPortalEncendido(
 ): boolean {
   const def = (MODULOS_PORTAL_CATALOGO as readonly ModuloPortalCatalogo[]).filter(m => m.key === key)[0]
   if (config?.[key] === false) return false
-  if (def?.soloCent && config?.[key] !== true) return false
+  if ((def?.soloCent || def?.altaExplicita) && config?.[key] !== true) return false
   if (config?.portal === false && !def?.sinPortal) return false
   return true
 }

@@ -71,6 +71,8 @@ export const BENEFICIOS_CATALOGO = [
   { clave: 'vicente-ia', nombre: 'Vicente+', emoji: '🤖', categoria: 'dinero', slugPadre: 'vicente-ia' },
   { clave: 'central-cuentas', nombre: 'CENTral de Cuentas', emoji: '🧾', categoria: 'dinero', slugPadre: 'central-cuentas' },
   { clave: 'curso-finanzas', nombre: 'Finanzas con CENTido', emoji: '📚', categoria: 'dinero', slugPadre: 'curso-finanzas' },
+  // Crédito para moto con MaxiKash (Luisfer, 2026-12-02): piloto en Empresa Lab. Furia Motos da la oferta.
+  { clave: 'credito-moto', nombre: 'Tu moto a crédito', emoji: '🏍️', categoria: 'dinero', slugPadre: 'credito-moto' },
   { clave: 'legal-telefono', nombre: 'Asesoría legal por teléfono', emoji: '⚖️', categoria: 'casa', slugPadre: THONA },
   { clave: 'hogar', nombre: 'Plomería, carpintería y electricidad', emoji: '🔧', categoria: 'casa', slugPadre: THONA },
   { clave: 'pc', nombre: 'Orientación técnica de computadora', emoji: '🖥️', categoria: 'casa', slugPadre: THONA },

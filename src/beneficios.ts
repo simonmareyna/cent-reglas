@@ -28,6 +28,8 @@ export const CATEGORIAS_BENEFICIO = [
   { id: 'mente',       emoji: '🧠', nombre: 'Salud mental' },
   { id: 'familia',     emoji: '🕊️', nombre: 'Protección para tu familia' },
   { id: 'dinero',      emoji: '💰', nombre: 'Haz crecer tu dinero' },
+  // Simón (2026-12-03): los créditos van aparte de «Haz crecer tu dinero». Hoy: la moto con MaxiKash y Furia Motos.
+  { id: 'credito',     emoji: '💳', nombre: 'Crédito preaprobado' },
   { id: 'casa',        emoji: '🏠', nombre: 'Casa, trámites y día a día' },
   { id: 'descuentos',  emoji: '🏷️', nombre: 'Red de descuentos' },
 ] as const
@@ -71,8 +73,10 @@ export const BENEFICIOS_CATALOGO = [
   { clave: 'vicente-ia', nombre: 'Vicente+', emoji: '🤖', categoria: 'dinero', slugPadre: 'vicente-ia' },
   { clave: 'central-cuentas', nombre: 'CENTral de Cuentas', emoji: '🧾', categoria: 'dinero', slugPadre: 'central-cuentas' },
   { clave: 'curso-finanzas', nombre: 'Finanzas con CENTido', emoji: '📚', categoria: 'dinero', slugPadre: 'curso-finanzas' },
-  // Crédito para moto con MaxiKash (Luisfer, 2026-12-02): piloto en Empresa Lab. Furia Motos da la oferta.
-  { clave: 'credito-moto', nombre: 'Tu moto a crédito', emoji: '🏍️', categoria: 'dinero', slugPadre: 'credito-moto' },
+  // Crédito para moto con MaxiKash (Luisfer, 2026-12-02): piloto en Empresa Lab y CENT.
+  { clave: 'credito-moto', nombre: 'Tu moto a crédito', emoji: '🏍️', categoria: 'credito', slugPadre: 'credito-moto' },
+  // Furia Motos, aparte de la moto (Simón, 2026-12-03): sus agencias y precios; su financiera es MaxiKash.
+  { clave: 'furia-motos', nombre: 'Furia Motos', emoji: '🛵', categoria: 'credito', slugPadre: 'furia-motos' },
   { clave: 'legal-telefono', nombre: 'Asesoría legal por teléfono', emoji: '⚖️', categoria: 'casa', slugPadre: THONA },
   { clave: 'hogar', nombre: 'Plomería, carpintería y electricidad', emoji: '🔧', categoria: 'casa', slugPadre: THONA },
   { clave: 'pc', nombre: 'Orientación técnica de computadora', emoji: '🖥️', categoria: 'casa', slugPadre: THONA },

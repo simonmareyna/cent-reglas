@@ -29,7 +29,7 @@ export const CATEGORIAS_BENEFICIO = [
   { id: 'familia',     emoji: '🕊️', nombre: 'Protección para tu familia' },
   { id: 'dinero',      emoji: '💰', nombre: 'Haz crecer tu dinero' },
   // Simón (2026-12-03): los créditos van aparte de «Haz crecer tu dinero». Hoy: la moto con MaxiKash y Furia Motos.
-  { id: 'credito',     emoji: '💳', nombre: 'Crédito preaprobado' },
+  { id: 'credito',     emoji: '💳', nombre: 'Crédito con aliados' },
   { id: 'casa',        emoji: '🏠', nombre: 'Casa, trámites y día a día' },
   { id: 'descuentos',  emoji: '🏷️', nombre: 'Red de descuentos' },
 ] as const

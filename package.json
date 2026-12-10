@@ -12,7 +12,9 @@
     "./quejas-sla": "./src/quejas-sla.ts",
     "./lista-movimientos": "./src/lista-movimientos.ts",
     "./modulos-portal": "./src/modulos-portal.ts",
-    "./beneficios": "./src/beneficios.ts"
+    "./beneficios": "./src/beneficios.ts",
+    "./contacto-preferido": "./src/contacto-preferido.ts",
+    "./privacidad-clasificacion": "./src/privacidad-clasificacion.ts"
   },
   "repository": {
     "type": "git",
